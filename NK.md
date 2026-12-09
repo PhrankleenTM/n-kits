@@ -761,6 +761,14 @@ These were found during exploration. Do not fix them without explicit user instr
 
 - Changed: the home footer now groups `Made for jersey lovers` with the `Track order` button on the right, leaving the copyright on the left.
 - Changed: desktop navigation links now use `1.05rem` instead of `0.9rem` at `768px` and above.
-- Why: the user wants the home footer tracking button moved right and the large-screen nav font enlarged.
+- Why: user wants the home footer tracking button moved right and the large-screen nav font enlarged.
 - Files changed: `index.html`, `css/styles.css`, `NK.md`.
 - Verification: CSS brace count matched; `index.html` tag pairing passed; grep confirmed the home footer uses `.footer-right`; `git diff --check` passed.
+
+### 2026-12-09 — Choose Options on listing cards
+
+- Changed: `createProductCard()` in `js/app.js` now renders a `Choose Options` link to `/product?id=<id>` instead of an `Add to Cart` button, so listing cards no longer add the default/first size.
+- Changed: removed the now-unused `defaultSize` variable from `createProductCard()`.
+- Why: user reported that Add to Cart on the All Jerseys listing added size `S`, and wanted shoppers to choose size/options first; user approved navigating to the product detail page (option 1).
+- Files changed: `js/app.js`, `NK.md`.
+- Verification: `node --check js/app.js` passed; grep confirmed the listing card no longer calls `addToCart()` and the product detail page still has its own Add to Cart button.

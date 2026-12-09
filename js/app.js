@@ -3,7 +3,6 @@
    ============================================ */
 
 function createProductCard(product) {
-  const defaultSize = product.sizes[0];
   return `
     <article class="product-card">
       <a href="/product?id=${product.id}" class="product-image">
@@ -15,10 +14,9 @@ function createProductCard(product) {
         <a href="/product?id=${product.id}" class="product-name">${product.name}</a>
         <div class="product-price">${formatPrice(product.price)}</div>
         <div class="product-actions">
-          <button type="button" class="btn btn-primary btn-sm btn-block"
-            onclick="event.preventDefault(); addToCart(${product.id}, '${defaultSize}', 1);">
-            Add to Cart
-          </button>
+          <a href="/product?id=${product.id}" class="btn btn-primary btn-sm btn-block">
+            Choose Options
+          </a>
         </div>
       </div>
     </article>
