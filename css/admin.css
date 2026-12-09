@@ -560,6 +560,25 @@ a.stat-card:hover {
     min-width: 64px;
     text-align: center;
   }
+
+  .orders-toolbar .sort-select,
+  .order-foot .sort-select {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .order-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .order-total {
+    white-space: normal;
+  }
+
+  .order-foot .btn {
+    flex: 1 1 auto;
+  }
 }
 
 .pill {
@@ -1017,19 +1036,31 @@ button:disabled,
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .order-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   align-items: flex-start;
+}
+
+.order-head > div {
+  min-width: 0;
+}
+
+.order-head .cell-sub {
+  overflow-wrap: anywhere;
 }
 
 .order-total {
   font-weight: 800;
   font-size: 1.05rem;
   white-space: nowrap;
+  max-width: 100%;
 }
 
 .order-items {
@@ -1043,9 +1074,20 @@ button:disabled,
 
 .order-line {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 14px;
   font-size: 0.88rem;
+}
+
+.order-line > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.order-line > span:last-child {
+  white-space: nowrap;
+  margin-left: auto;
 }
 
 .order-custom {

@@ -772,3 +772,12 @@ These were found during exploration. Do not fix them without explicit user instr
 - Why: user reported that Add to Cart on the All Jerseys listing added size `S`, and wanted shoppers to choose size/options first; user approved navigating to the product detail page (option 1).
 - Files changed: `js/app.js`, `NK.md`.
 - Verification: `node --check js/app.js` passed; grep confirmed the listing card no longer calls `addToCart()` and the product detail page still has its own Add to Cart button.
+
+### 2026-12-09 — Responsive admin order cards
+
+- Changed: `.order-head` now wraps and its children can shrink (`min-width: 0`), with long emails/shipping text breaking via `overflow-wrap: anywhere`.
+- Changed: `.order-card` is capped to `max-width: 100%`, and `.order-line` wraps with the price kept on one line.
+- Changed: on screens up to 640px, the order header stacks vertically, totals no longer force `nowrap`, and the order/status selects and Delete button flex to fill the row.
+- Why: user reported that order cards overflowed to the left on mobile in the admin Orders page.
+- Files changed: `css/admin.css`, `NK.md`.
+- Verification: CSS brace counts matched at 168/168.
